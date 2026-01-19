@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อที่ 2 - ภูมิปัญญาท้องถิ่นสงขลา</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+            background: 
+                linear-gradient(rgba(41, 128, 185, 0.15), rgba(26, 188, 156, 0.15)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect fill="%23a8d8ea" width="80" height="80"/><path d="M0 0 Q40 20 80 0 V80 Q40 60 0 80 Z" fill="%2387ceeb" opacity="0.3"/></svg>');
+            background-size: cover, 150px 150px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+        }
+
+        body::before {
+            content: '🐟';
+            position: absolute;
+            font-size: clamp(60px, 10vw, 120px);
+            opacity: 0.1;
+            top: 15%;
+            left: 8%;
+            animation: swim 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '⛵';
+            position: absolute;
+            font-size: clamp(60px, 10vw, 100px);
+            opacity: 0.12;
+            bottom: 15%;
+            right: 8%;
+            animation: sail 10s ease-in-out infinite;
+        }
+
+        @keyframes swim {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(30px) translateY(-20px); }
+        }
+
+        @keyframes sail {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-40px); }
+        }
+
+        .timer-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #2980b9 0%, #1a5490 100%);
+            color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: clamp(18px, 3vw, 24px);
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(41, 128, 185, 0.5);
+            border: 3px solid #85c1e9;
+            z-index: 1000;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .timer-container.warning {
+            animation: pulse 1s ease-in-out infinite;
+            background: linear-gradient(135deg, #c62828 0%, #b71c1c 100%);
+            border-color: #ff6b6b;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .timer-label {
+            font-size: clamp(12px, 2vw, 14px);
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .timer-display {
+            font-size: clamp(24px, 4vw, 32px);
+            font-weight: 800;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f9ff 100%);
+            border-radius: clamp(15px, 3vw, 30px);
+            box-shadow: 
+                0 10px 40px rgba(41, 128, 185, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            max-width: 900px;
+            width: 100%;
+            padding: clamp(20px, 4vw, 50px);
+            border: clamp(4px, 0.8vw, 8px) solid #2980b9;
+            position: relative;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #5dade2, #3498db, #2980b9);
+            border-radius: clamp(17px, 3.2vw, 32px);
+            z-index: -1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .decoration-top {
+            text-align: center;
+            font-size: clamp(24px, 5vw, 40px);
+            margin-bottom: clamp(10px, 2vw, 15px);
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .question-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #2980b9 0%, #1a5490 100%);
+            color: #ffffff;
+            padding: clamp(8px, 1.5vw, 12px) clamp(15px, 3vw, 30px);
+            border-radius: clamp(15px, 3vw, 30px);
+            font-size: clamp(16px, 2.2vw, 20px);
+            font-weight: 700;
+            margin-bottom: clamp(12px, 2vw, 20px);
+            box-shadow: 0 4px 15px rgba(41, 128, 185, 0.4);
+            border: clamp(2px, 0.3vw, 3px) solid #85c1e9;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #1a5490;
+            text-align: center;
+            margin-bottom: clamp(12px, 2.5vw, 20px);
+            font-size: clamp(22px, 4vw, 36px);
+            text-shadow: 2px 2px 4px rgba(133, 193, 233, 0.3);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .name-input-section {
+            margin-bottom: clamp(20px, 3vw, 30px);
+            text-align: center;
+        }
+
+        .name-input-section label {
+            display: block;
+            color: #1a5490;
+            font-size: clamp(16px, 2vw, 18px);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .name-input-section input {
+            width: 100%;
+            max-width: 400px;
+            padding: clamp(10px, 2vw, 15px);
+            font-size: clamp(16px, 2vw, 18px);
+            border: 3px solid #85c1e9;
+            border-radius: 10px;
+            background: #f0f9ff;
+            color: #1a5490;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .name-input-section input:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 10px rgba(41, 128, 185, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #2980b9;
+            font-size: clamp(14px, 2vw, 18px);
+            margin-bottom: clamp(18px, 3vw, 30px);
+            font-style: italic;
+        }
+
+        .question {
+            font-size: clamp(16px, 2.2vw, 21px);
+            font-weight: 700;
+            color: #0d3d5c;
+            margin-bottom: clamp(20px, 3vw, 30px);
+            padding: clamp(18px, 3vw, 28px);
+            background: linear-gradient(135deg, #d6eaf8 0%, #aed6f1 100%);
+            border-radius: clamp(12px, 2vw, 20px);
+            border-left: clamp(5px, 1vw, 8px) solid #2980b9;
+            border-right: clamp(5px, 1vw, 8px) solid #2980b9;
+            line-height: 1.8;
+            box-shadow: 
+                0 5px 20px rgba(41, 128, 185, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(12px, 2vw, 18px);
+            margin-bottom: clamp(20px, 3.5vw, 35px);
+        }
+
+        .option {
+            padding: clamp(14px, 2.2vw, 20px) clamp(16px, 3vw, 28px);
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border: clamp(2px, 0.3vw, 3px) solid #85c1e9;
+            border-radius: clamp(10px, 1.5vw, 15px);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: clamp(15px, 2vw, 18px);
+            display: flex;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(41, 128, 185, 0.15);
+            position: relative;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .option::before {
+            content: '🌊';
+            position: absolute;
+            right: 15px;
+            font-size: clamp(18px, 3vw, 24px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #2980b9;
+            background: linear-gradient(135deg, #e8f6ff 0%, #d6eaf8 100%);
+            transform: translateX(clamp(5px, 1vw, 10px)) scale(1.02);
+            box-shadow: 0 6px 20px rgba(41, 128, 185, 0.3);
+        }
+
+        .option:hover::before {
+            opacity: 1;
+            right: 20px;
+        }
+
+        .option input[type="radio"] {
+            margin-right: clamp(10px, 2vw, 18px);
+            cursor: pointer;
+            width: clamp(18px, 2.5vw, 22px);
+            height: clamp(18px, 2.5vw, 22px);
+            accent-color: #2980b9;
+            flex-shrink: 0;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-color: #2e7d32;
+            font-weight: 700;
+            animation: correctPulse 0.6s ease;
+        }
+
+        .option.correct::before {
+            content: '✓';
+            opacity: 1;
+            color: #2e7d32;
+            font-size: clamp(20px, 3.5vw, 28px);
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+            border-color: #c62828;
+            animation: shake 0.5s ease;
+        }
+
+        .option.incorrect::before {
+            content: '✗';
+            opacity: 1;
+            color: #c62828;
+            font-size: clamp(20px, 3.5vw, 28px);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: clamp(14px, 2.5vw, 20px);
+            background: linear-gradient(135deg, #2980b9 0%, #1a5490 100%);
+            color: #ffffff;
+            border: clamp(2px, 0.4vw, 4px) solid #85c1e9;
+            border-radius: clamp(10px, 1.5vw, 15px);
+            font-size: clamp(17px, 2.5vw, 22px);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(41, 128, 185, 0.4);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(41, 128, 185, 0.5);
+            border-color: #ffffff;
+        }
+
+        .submit-btn:disabled {
+            background: linear-gradient(135deg, #a0a0a0 0%, #808080 100%);
+            cursor: not-allowed;
+            transform: none;
+            color: #e0e0e0;
+        }
+
+        .result {
+            margin-top: clamp(20px, 3vw, 30px);
+            padding: clamp(20px, 3vw, 30px);
+            background: linear-gradient(135deg, #2980b9 0%, #1a5490 100%);
+            color: #ffffff;
+            border-radius: clamp(12px, 2vw, 20px);
+            text-align: center;
+            font-size: clamp(17px, 2.5vw, 22px);
+            font-weight: 700;
+            display: none;
+            animation: slideIn 0.6s ease-out;
+            box-shadow: 0 8px 25px rgba(41, 128, 185, 0.5);
+            border: clamp(2px, 0.4vw, 4px) solid #85c1e9;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: clamp(40px, 8vw, 60px);
+            margin-bottom: clamp(10px, 2vw, 15px);
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .explanation {
+            margin-top: clamp(15px, 2.5vw, 20px);
+            padding: clamp(16px, 3vw, 25px);
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: clamp(10px, 1.5vw, 15px);
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.8;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .decoration-bottom {
+            text-align: center;
+            font-size: clamp(20px, 4vw, 30px);
+            margin-top: clamp(15px, 3vw, 25px);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .timer-container {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+
+            .option:hover {
+                transform: translateX(5px) scale(1.01);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1000px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="timer-container" id="timerContainer">
+        <div class="timer-label">เวลาคงเหลือ</div>
+        <div class="timer-display" id="timerDisplay">30</div>
+    </div>
+
+    <div class="container">
+        <div class="decoration-top">🐠 🦐 🦀</div>
+        <div class="question-badge">ข้อที่ 2</div>
+        <h1>🌴 ภูมิปัญญาท้องถิ่นสงขลา 🌴</h1>
+        <p class="subtitle">เมืองท่า ทะเลสวย วิถีชีวิตชาวประมง</p>
+
+        <div class="name-input-section">
+            <label for="userName">👤 กรุณากรอกชื่อของคุณ:</label>
+            <input type="text" id="userName" placeholder="ชื่อ-นามสกุล" required>
+        </div>
+
+        <div class="question">
+            ข้อใดกล่าวถึงลักษณะภูมิปัญญาท้องถิ่นของอำเภอเมืองสงขลาได้ถูกต้องที่สุด
+        </div>
+
+        <div class="options" id="options">
+            <label class="option">
+                <input type="radio" name="answer" value="0">
+                <span>ก. การค้าชายแดนและเศรษฐกิจ</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="answer" value="1">
+                <span>ข. การทำสวนยางพารา</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="answer" value="2">
+                <span>ค. การประมงพื้นบ้านและอาหารท้องถิ่น</span>
+            </label>
+            <label class="option">
+                <input type="radio" name="answer" value="3">
+                <span>ง. การเกษตรในพื้นที่ภูเขา</span>
+            </label>
+        </div>
+
+        <button class="submit-btn" id="submitBtn">ส่งคำตอบ</button>
+
+        <div class="result" id="result">
+            <div class="result-icon" id="resultIcon"></div>
+            <div id="resultText"></div>
+            <div class="explanation">
+                <strong>💡 คำอธิบาย:</strong><br>
+                อำเภอเมืองสงขลาตั้งอยู่ติดทะเล จึงมีภูมิปัญญาท้องถิ่นที่โดดเด่นเกี่ยวกับการประมงพื้นบ้าน เช่น การทำประมง การแปรรูปอาหารทะเล และอาหารท้องถิ่นที่มีชื่อเสียง เช่น ขนมจีนน้ำยาปลา หมูย่าง สะตอผัดกุ้ง
+            </div>
+        </div>
+
+        <div class="decoration-bottom">🐚 🌊 🏖️</div>
+    </div>
+
+    <script>
+        const correctAnswer = 2;
+        let userAnswer = null;
+        let timeLeft = 30;
+        let timerInterval;
+        let quizEnded = false;
+
+        const submitBtn = document.getElementById('submitBtn');
+        const resultDiv = document.getElementById('result');
+        const resultIcon = document.getElementById('resultIcon');
+        const resultText = document.getElementById('resultText');
+        const options = document.querySelectorAll('.option');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerContainer = document.getElementById('timerContainer');
+        const userNameInput = document.getElementById('userName');
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+
+                if (timeLeft <= 10) {
+                    timerContainer.classList.add('warning');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timeOut();
+                }
+            }, 1000);
+        }
+
+        function timeOut() {
+            if (quizEnded) return;
+            quizEnded = true;
+
+            options.forEach((option, index) => {
+                const radio = option.querySelector('input');
+                radio.disabled = true;
+                option.classList.add('disabled');
+
+                if (index === correctAnswer) {
+                    option.classList.add('correct');
+                }
+            });
+
+            submitBtn.disabled = true;
+            resultIcon.textContent = '⏰';
+            resultText.innerHTML = '<strong>หมดเวลา!</strong><br>คุณไม่ได้คะแนนในข้อนี้';
+            resultDiv.classList.add('show');
+
+            saveScore(0);
+        }
+
+        function saveScore(score) {
+            const userName = userNameInput.value.trim() || 'ไม่ระบุชื่อ';
+            const scores = JSON.parse(localStorage.getItem('quizScores') || '[]');
+            
+            const existingUser = scores.find(s => s.name === userName);
+            
+            if (existingUser) {
+                existingUser.question2 = score;
+                existingUser.total = (existingUser.question1 || 0) + 
+                                    (existingUser.question2 || 0) + 
+                                    (existingUser.question3 || 0);
+                existingUser.lastUpdate = new Date().toISOString();
+            } else {
+                scores.push({
+                    name: userName,
+                    question1: 0,
+                    question2: score,
+                    question3: 0,
+                    total: score,
+                    lastUpdate: new Date().toISOString()
+                });
+            }
+
+            localStorage.setItem('quizScores', JSON.stringify(scores));
+        }
+
+        document.querySelectorAll('input[name="answer"]').forEach((radio) => {
+            radio.addEventListener('change', (e) => {
+                userAnswer = parseInt(e.target.value);
+            });
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (!userNameInput.value.trim()) {
+                alert('🙏 กรุณากรอกชื่อของคุณก่อน');
+                userNameInput.focus();
+                return;
+            }
+
+            if (userAnswer === null) {
+                alert('🙏 กรุณาเลือกคำตอบก่อนส่ง');
+                return;
+            }
+
+            if (quizEnded) return;
+            quizEnded = true;
+
+            clearInterval(timerInterval);
+
+            options.forEach((option, index) => {
+                const radio = option.querySelector('input');
+                radio.disabled = true;
+                option.classList.add('disabled');
+
+                if (index === correctAnswer) {
+                    option.classList.add('correct');
+                } else if (userAnswer === index) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            submitBtn.disabled = true;
+
+            const isCorrect = userAnswer === correctAnswer;
+            const score = isCorrect ? 1 : 0;
+
+            if (isCorrect) {
+                resultIcon.textContent = '🎉';
+                resultText.innerHTML = '<strong>ถูกต้อง!</strong><br>ยอดเยี่ยม! คุณได้ 1 คะแนน';
+            } else {
+                resultIcon.textContent = '🙏';
+                resultText.innerHTML = '<strong>ไม่เป็นไร!</strong><br>คำตอบที่ถูกต้องคือ ค.<br>คุณได้ 0 คะแนน';
+            }
+
+            resultDiv.classList.add('show');
+            saveScore(score);
+        });
+
+        startTimer();
+    </script>
+</body>
+</html>
